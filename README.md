@@ -1,3 +1,5 @@
+![Login Screen](https://prnt.sc/WXkvHWDJJSiX)
+
 # Overview
 
 This is a simple Flutter application implementing user registration and login using Firebase Authentication. The app provides a smooth experience for new and returning users, greeting them by their full name upon successful login.
