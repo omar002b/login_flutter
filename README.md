@@ -18,7 +18,7 @@ The app provides a smooth experience for **new and returning users**, greeting t
   - Navigates to the **Home Page** on success.
 
 - **Home Page**
-  - Displays a personalized greeting: “Hey, <User>! You’re successfully logged in.”
+  - Displays a greeting including the current user's name.
   - Includes a **Logout** button that redirects to the Login Page.
 
 ---
