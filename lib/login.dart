@@ -20,17 +20,68 @@ class _LoginPageState extends State<Login>{
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
-  Future signIn() async{
-    await FirebaseAuth.instance.signInWithEmailAndPassword(
-      email: _emailController.text.trim(),
-      password: _passwordController.text.trim()
-      );
+  Future signIn() async {
+  String email = _emailController.text.trim();
+  String password = _passwordController.text.trim();
 
-      Navigator.pushReplacement(
+  if(email.isEmpty) {
+    _showErrorDialog('Email cannot be empty');
+    return;
+  } else if(!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(email)) {
+    _showErrorDialog('Enter a valid email');
+    return;
+  }
+
+  if(password.isEmpty) {
+    _showErrorDialog('Password cannot be empty');
+    return;
+  } else if(password.length < 6) {
+    _showErrorDialog('Password must contain at least 6 characters');
+    return;
+  }
+
+  try {
+    await FirebaseAuth.instance.signInWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+
+    Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (context) => const Success()),
     );
+  } on FirebaseAuthException catch (e) {
+    if (e.code == 'user-not-found') {
+      _showErrorDialog('No user found with this email.');
+    } else if (e.code == 'wrong-password') {
+      _showErrorDialog('Incorrect password.');
+    } else if (e.code == 'invalid-email') {
+      _showErrorDialog('The email address is invalid.');
+    } else if (e.code == 'user-disabled') {
+      _showErrorDialog('This user has been disabled.');
+      
+    } else {
+      _showErrorDialog(e.message ?? 'Error signing in.');
+    }
   }
+}
+
+void _showErrorDialog(String message) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('Error'),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
+
 
   @override
   Widget build(BuildContext context) {
