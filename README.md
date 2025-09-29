@@ -1,37 +1,57 @@
-![Login Screen](https://prnt.sc/WXkvHWDJJSiX)
+# Flutter Login App with Firebase Authentication
 
-# Overview
+## Overview
+This is a simple **Flutter application** implementing user registration and login using **Firebase Authentication**.  
+The app provides a smooth experience for **new and returning users**, greeting them by their full name upon successful login.
 
-This is a simple Flutter application implementing user registration and login using Firebase Authentication. The app provides a smooth experience for new and returning users, greeting them by their full name upon successful login.
+---
 
-# Features
+## Features
+- **Registration Page**
+  - Collects **Full Name, Email, and Password**.
+  - Stores user info in Firebase.
+  - Validates input (required fields, valid email, password ≥ 6 characters).  
 
-- Registration Page
+- **Login Page**
+  - Uses Email and Password for authentication.
+  - Displays clear error messages for invalid credentials.
+  - Navigates to the **Home Page** on success.
 
-- Collects Full Name, Email, and Password, stores it in Firebase.
+- **Home Page**
+  - Displays a personalized greeting: “Hey, <User>! You’re successfully logged in.”
+  - Includes a **Logout** button that redirects to the Login Page.
 
-- Validates user input (required fields, valid formats).
+---
 
-- Login with the previous info, and log out functionality.
+## Justification of Design Choices
+- The **Login Page** uses only **Email and Password**, as the email is a unique identifier in Firebase.  
+- **Full Name** is collected during registration and retrieved for the Home Page greeting.  
+- This approach **improves user experience** by avoiding repeated input, while keeping authentication **simple and secure**.
 
-# Justification of Design Choices
+---
 
-* The Login Page uses only Email and Password for authentication, as the email is a unique identifier in Firebase.
+## Challenges & Lessons Learned
+- Initial **SDK setup issues**.
+- **Groovy dependencies** not adding properly.
+- Navigation between screens took longer than expected.
+- Testing could be improved for edge cases.
 
-* The Full Name is stored during registration and retrieved to display a personalized greeting on the Home Page.
+---
 
-* This approach improves the user experience by avoiding repeated input of the name, while keeping authentication simple and secure.
+## Future Improvements
+- Add **Sign In with Google / Apple**.
+- Implement **password reset** functionality.
+- Migrate user data to **Firestore** and store an avatar for each user.
+- **UI improvements**: smoother design, animations, better responsive layout.
 
-# Overall Difficulties
 
-- SDK issues solved during the early setup
-- Groovy dependencies not adding properly
-- Navigation between screens took me longer than needed
-- Testing could be improved significantly
+<br><br>
+<br><br>
 
-# Future improvements
 
-* Sign In with Google / Apple
-* Ability to reset password
-* Migrate data to firestore, store an avatar (img) for each user
-* UI Improvements
+
+
+
+<p align="center">
+  <img src="https://img001.prntscr.com/file/img001/h0uhVPnQStictiCwwA3x4A.png" alt="Login Screen" width="400"/>
+</p>
